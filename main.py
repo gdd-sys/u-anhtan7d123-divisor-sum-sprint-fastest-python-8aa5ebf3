@@ -6,6 +6,12 @@ every small factor; an exact square check handles squares and prime
 squares; a deterministic Miller-Rabin test (valid below 2^64) decides
 primality; Brent's Pollard rho with batched gcd splits the rest, with
 a short Fermat scan first for products of two close primes.
+
+Sigma is accumulated multiplicatively from the factorisation, so the
+answer stays exact even when it exceeds 2^64; repeated inputs are
+answered from a cache.  Only the standard library is used and no
+network or randomness is involved: the rho polynomial constants are
+derived from the number being split, so every run is deterministic.
 """
 
 import os
